@@ -1,0 +1,6 @@
+{
+  "name": "MonoShift AI",
+  "description": "Modernize Without Rewriting. Demonstrate modularizing the CoreBiz monolith into independently executable modules with GraftCode Gateway and GraftConfig.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
