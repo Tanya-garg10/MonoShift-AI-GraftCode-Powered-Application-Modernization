@@ -1,7 +1,6 @@
 # MonoShift AI — Modernize Without Rewriting
 
 **Track:** PS31 – Application Modernization  
-**Hackathon:** Build with GraftCode
 
 A full-stack demo platform that shows how a tightly coupled monolithic business application (**CoreBiz**) can be incrementally modularized into independently executable services using **GraftCode Gateway** and **GraftConfig**—without rewriting business logic, inventing manual REST/gRPC wrappers, or altering method signatures.
 
@@ -21,8 +20,6 @@ A full-stack demo platform that shows how a tightly coupled monolithic business 
 - A **Gemini API key** (`GEMINI_API_KEY`) for the AI Architecture Advisor
 - *(Optional)* A running **GraftCode Gateway (`gg`)** instance plus `GC_PROJECT_KEY` and `GRAFT_GATEWAY_URL` for remote execution mode
 
----
-
 ## 1. PS31 Problem Statement Alignment
 
 Legacy enterprise monoliths suffer from shared deployment boundaries, high coupling between business domains, and risky all-or-nothing rewrites. MonoShift AI solves **PS31 – Application Modernization** by showing:
@@ -30,8 +27,6 @@ Legacy enterprise monoliths suffer from shared deployment boundaries, high coupl
 1. **Zero-Rewrite Extraction**: Existing CoreBiz modules (`BillingModule`, `InventoryModule`, `NotificationModule`) expose `public static` TypeScript methods directly compatible with GraftCode Gateway (`gg`).
 2. **Configuration-Driven Routing (`GraftConfig`)**: Switching a module between in-process local execution and remote microservice execution happens purely through `GraftConfig` without changing caller signatures.
 3. **Honest Runtime Parity & Telemetry**: Side-by-side Local vs. Remote comparison measures real latency, logs every execution to SQLite, and transparently reports missing Gateway credentials (`GC_PROJECT_KEY`) or generated `@graft/*` packages rather than simulating fake remote calls.
-
----
 
 ## 2. Architecture Diagrams
 
@@ -73,8 +68,6 @@ Legacy enterprise monoliths suffer from shared deployment boundaries, high coupl
          +-----------------+  +-----------------+  +--------------------+
 ```
 
----
-
 ## 3. Original Monolith vs. Extracted Modules
 
 ### Original Monolith (`src/modules/corebiz/CoreBizMonolith.ts`)
@@ -96,8 +89,6 @@ Every module exposes **GraftCode-compatible `public static async` methods** back
 3. **`NotificationModule`** (`src/modules/notifications/NotificationModule.ts`)
    - `sendNotification(input)`
    - `getNotificationHistory(limit?, channel?)`
-
----
 
 ## 4. GraftCode Integration & Generated Package Setup
 
@@ -126,8 +117,6 @@ MonoShift AI separates local execution and remote GraftCode Gateway execution be
    GRAFT_PACKAGE_NAME="@graft/<your-package>"
    ```
 
----
-
 ## 5. Environment & Local Setup
 
 1. Install dependencies:
@@ -152,8 +141,6 @@ The Express server exposes:
 - `/api/auth/*` — session auth routes
 - `/api/*` — workspace routes (analyzer, advisor, graftcode, playground, reports)
 
----
-
 ## 6. Test Commands
 
 Run the unit and integration test suite with Vitest:
@@ -173,8 +160,6 @@ npm run lint     # tsc --noEmit
 npm run build    # vite build → dist/
 ```
 
----
-
 ## 7. Project Structure
 
 ```
@@ -192,41 +177,7 @@ npm run build    # vite build → dist/
 └── .env.example               # Environment variable template
 ```
 
----
-
-## 8. Screenshots
-
-- **Landing Page**: Hero transformation visual (`Modernize Without Rewriting.`), CoreBiz Before/After comparison, and three-step workflow.
-- **Dashboard & Monolith Analyzer**: Real-time KPIs, Recharts latency telemetry, and interactive React Flow coupling graph.
-- **GraftCode Integration Center**: Live Gateway handshake tester, `GraftConfig` per-module mode switcher, and secure environment checklist.
-- **Architecture Visualizer & Execution Playground**: Animated Before/After topology and side-by-side Local vs. Remote parity runner.
-
----
-
-## 9. Deployment Instructions
-
-1. Build the production frontend bundle:
-   ```bash
-   npm run build
-   ```
-2. Set production environment variables on your server/container:
-   ```
-   NODE_ENV=production
-   PORT=3000
-   GEMINI_API_KEY=<your-key>
-   GC_PROJECT_KEY=<optional>
-   GRAFT_GATEWAY_URL=<optional>
-   GRAFT_CONFIG_MODE=local
-   GRAFT_PACKAGE_NAME=<optional>
-   ```
-3. Start the production server (`server.ts` serves the static `dist/` bundle when `NODE_ENV=production`, otherwise it runs Vite in middleware mode):
-   ```bash
-   npm start      # tsx server.ts
-   ```
-
----
-
-## 10. Limitations & Future Scope
+## 8. Limitations & Future Scope
 
 - **Current Limitation**: Remote microservice execution requires a reachable GraftCode Gateway (`gg`) instance, a valid `GC_PROJECT_KEY`, and an installed generated `@graft/*` client package. When unconfigured, MonoShift AI runs fully in local mode and marks remote execution as pending.
 - **Future Scope**: Automated CI/CD pipeline generation for multi-language Graft publishing (.NET/Python/Node polyglot receivers), distributed OpenTelemetry trace correlation across Hypertube calls, and automated database schema splitting per extracted module.
